@@ -17,6 +17,7 @@ import {
 } from "firebase/firestore";
 import { firebaseConfig } from "../config/firebase";
 import { estateNotApplicable } from "../config/catalog";
+import { countyInState } from "../config/counties";
 import { isKnownPieceId } from "../config/pieces";
 import { parseHttpsUrl } from "./links";
 import type { Client, DealType, LinkRecord, PersistedState, Rep } from "../types";
@@ -74,6 +75,7 @@ export function listenBoards(
               repId,
               name,
               state: stringField(data.state),
+              county: countyInState(stringField(data.state), stringField(data.county)) ? stringField(data.county) : "",
               insurer: data.laAbuse === true ? "" : stringField(data.insurer),
               dealType: data.dealType === "spia" ? "spia" : "structured",
               lifeContingent: data.lifeContingent === true,
@@ -218,6 +220,7 @@ function clientPayload(client: Client): Record<string, unknown> {
     name: client.name,
     repId: client.repId,
     state: client.state,
+    county: client.county,
     insurer: client.laAbuse ? "" : client.insurer,
     dealType: client.dealType satisfies DealType,
     lifeContingent: client.lifeContingent === true,

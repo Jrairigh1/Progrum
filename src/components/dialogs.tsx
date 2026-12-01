@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { CLIENT_FLAG_GROUPS, insurerOptions, ipaRequired, stateName, stateOptions } from "../config/catalog";
 import type { ClientFlag } from "../config/catalog";
+import { countiesFor } from "../config/counties";
 import { formatAdded, parseHttpsUrl } from "../lib/links";
 import { formatContactNumber } from "../lib/phone";
 import { safeHref } from "./Puzzle";
@@ -143,10 +144,11 @@ export function ClientDialog({
 }: {
   open: boolean;
   onClose: () => void;
-  onCreate: (input: { name: string; state: string; insurer: string; dealType: DealType; lifeContingent: boolean; ipa: boolean; laAbuse: boolean; estate: boolean; poa: boolean; leadPaint: boolean; bestContactNumber: string; timeAtAddress: string }) => string | null;
+  onCreate: (input: { name: string; state: string; county: string; insurer: string; dealType: DealType; lifeContingent: boolean; ipa: boolean; laAbuse: boolean; estate: boolean; poa: boolean; leadPaint: boolean; bestContactNumber: string; timeAtAddress: string }) => string | null;
 }) {
   const [name, setName] = useState("");
   const [state, setState] = useState("");
+  const [county, setCounty] = useState("");
   const [insurer, setInsurer] = useState("");
   const [dealType, setDealType] = useState<DealType>("structured");
   const [lifeContingent, setLifeContingent] = useState(false);
@@ -162,6 +164,7 @@ export function ClientDialog({
     if (open) {
       setName("");
       setState("");
+      setCounty("");
       setInsurer("");
       setDealType("structured");
       setLifeContingent(false);
@@ -177,7 +180,7 @@ export function ClientDialog({
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const result = onCreate({ name, state, insurer: laAbuse ? "" : insurer, dealType, lifeContingent, ipa, laAbuse, estate, poa, leadPaint, bestContactNumber, timeAtAddress: "" });
+    const result = onCreate({ name, state, county, insurer: laAbuse ? "" : insurer, dealType, lifeContingent, ipa, laAbuse, estate, poa, leadPaint, bestContactNumber, timeAtAddress: "" });
     if (result) setError(result);
     else onClose();
   }
@@ -299,11 +302,27 @@ export function ClientDialog({
           onChange={(event) => setBestContactNumber(formatContactNumber(event.target.value))}
         />
         <label htmlFor={`${nameId}-state`}>State</label>
-        <select id={`${nameId}-state`} value={state} onChange={(event) => setState(event.target.value)}>
+        <select
+          id={`${nameId}-state`}
+          value={state}
+          onChange={(event) => {
+            setState(event.target.value);
+            setCounty("");
+          }}
+        >
           <option value="">Select later</option>
           {stateOptions().map((option) => (
             <option key={option.code} value={option.code}>
               {option.name}
+            </option>
+          ))}
+        </select>
+        <label htmlFor={`${nameId}-county`}>County</label>
+        <select id={`${nameId}-county`} value={county} disabled={!state} onChange={(event) => setCounty(event.target.value)}>
+          <option value="">{state ? "Select later" : "Select a state first"}</option>
+          {countiesFor(state).map((name) => (
+            <option key={name} value={name}>
+              {name}
             </option>
           ))}
         </select>

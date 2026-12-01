@@ -58,6 +58,7 @@ function clientCoreChanged(previous: Client, next: Client): boolean {
     previous.name !== next.name ||
     previous.repId !== next.repId ||
     previous.state !== next.state ||
+    previous.county !== next.county ||
     previous.insurer !== next.insurer ||
     previous.dealType !== next.dealType ||
     previous.lifeContingent !== next.lifeContingent ||

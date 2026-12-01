@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { CLIENT_FLAG_GROUPS, ESTATE_PIECE_IDS, insurerOptions, ipaRequired, LA_ABUSE_PIECE_IDS, LEAD_PAINT_PIECE_IDS, POA_PIECE_IDS, stateName, stateOptions } from "../config/catalog";
 import type { ClientFlag } from "../config/catalog";
+import { countiesFor, placeLabel } from "../config/counties";
 import { IPA_PIECE_IDS, LIFE_PIECE_IDS, puzzleSlots } from "../config/pieces";
 import { progressFor } from "../lib/clients";
 import { linkStamp } from "../lib/links";
@@ -198,6 +199,7 @@ export function BoardPage({ clientId }: { clientId: string }) {
             {client.poa && <span className="poa-badge">POA</span>}
             {client.leadPaint && <span className="lead-paint-badge">Lead Paint</span>}
           </h1>
+          <p className="quiet">{placeLabel(client.state, client.county)}</p>
           <p>
             Click a piece to paste an https link, or drag a link onto it. {progress.filled} of {progress.total} complete.
           </p>
@@ -230,7 +232,7 @@ export function BoardPage({ clientId }: { clientId: string }) {
       <form className="meta-form" onSubmit={(event) => event.preventDefault()}>
         <label>
           State
-          <select value={client.state} onChange={(event) => store.updateClient(client.id, { state: event.target.value })}>
+          <select value={client.state} onChange={(event) => store.updateClient(client.id, { state: event.target.value, county: "" })}>
             <option value="">Select a state</option>
             {stateOptions().map((option) => (
               <option key={option.code} value={option.code}>
@@ -240,6 +242,21 @@ export function BoardPage({ clientId }: { clientId: string }) {
           </select>
         </label>
         <label>
+          County
+          <select
+            value={client.county}
+            disabled={!client.state}
+            onChange={(event) => store.updateClient(client.id, { county: event.target.value })}
+          >
+            <option value="">{client.state ? "Select a county" : "Select a state first"}</option>
+            {countiesFor(client.state).map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="span-row">
           Insurance company
           <select
             value={client.laAbuse ? "" : client.insurer}
