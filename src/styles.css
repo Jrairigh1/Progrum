@@ -587,6 +587,7 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48
   z-index: 2;
 }
 .cell-na input { width: auto; margin: 0; padding: 0; }
+.cell-paper { white-space: normal; text-align: center; }
 .cell.is-filled .cell-na { color: #f7f3ea; }
 .cell-actions { display: flex; justify-content: center; gap: 6px; padding: 0 8px 8%; }
 .cell-actions a, .cell-actions button {

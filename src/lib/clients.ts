@@ -13,10 +13,15 @@ export function pieceWaived(client: Client, piece: PieceDef): boolean {
   return piece.optional === true && client.notApplicable.includes(piece.id);
 }
 
+export function pieceComplete(client: Client, piece: PieceDef): boolean {
+  if (client.links[piece.id]?.url) return true;
+  return piece.id === "funding" && client.paperCheck === true;
+}
+
 export function progressFor(client: Client): Progress {
   const pieces = piecesFor(client);
   const required = pieces.filter((piece) => !pieceWaived(client, piece));
-  const missing = required.filter((piece) => !client.links[piece.id]?.url);
+  const missing = required.filter((piece) => !pieceComplete(client, piece));
   return {
     filled: required.length - missing.length,
     total: required.length,

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { stateFormsFor } from "../config/catalog";
-import { pieceWaived } from "../lib/clients";
+import { pieceComplete, pieceWaived } from "../lib/clients";
 import { buildCopyText, writeClipboard } from "../lib/copyLinks";
 import type { Client, PieceDef } from "../types";
 
@@ -24,7 +24,7 @@ export function CopyLinks({ client, pieces }: { client: Client; pieces: PieceDef
       const link = client.links[piece.id];
       return link?.url ? [{ label: piece.label, url: link.url }] : [];
     });
-    const missingLabels = applicable.filter((piece) => !client.links[piece.id]?.url).map((piece) => piece.label);
+    const missingLabels = applicable.filter((piece) => !pieceComplete(client, piece)).map((piece) => piece.label);
     const { plain, html } = buildCopyText({
       clientName: client.name,
       bestContactNumber: client.bestContactNumber,

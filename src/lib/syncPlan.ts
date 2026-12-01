@@ -66,6 +66,7 @@ function clientCoreChanged(previous: Client, next: Client): boolean {
     previous.estate !== next.estate ||
     previous.poa !== next.poa ||
     previous.leadPaint !== next.leadPaint ||
+    previous.paperCheck !== next.paperCheck ||
     previous.notApplicable.join("\n") !== next.notApplicable.join("\n") ||
     previous.funded !== next.funded ||
     previous.fundedAt !== next.fundedAt ||

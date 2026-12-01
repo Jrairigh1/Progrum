@@ -22,11 +22,17 @@ export function PuzzleBoard({
   pieces,
   links,
   complete,
+  paperCheck,
+  onPaperCheck,
   onEdit,
   onClear,
   onDropLink,
   onReject,
-}: Omit<BoardProps, "pieces"> & { pieces: (PieceDef | null)[] }) {
+}: Omit<BoardProps, "pieces"> & {
+  pieces: (PieceDef | null)[];
+  paperCheck?: boolean;
+  onPaperCheck?: (checked: boolean) => void;
+}) {
   const cells = Array.from({ length: COLS * 3 }, (_, index) => {
     const col = index % COLS;
     const row = Math.floor(index / COLS);
@@ -53,7 +59,7 @@ export function PuzzleBoard({
             ))}
           </defs>
           {cells.map((cell) => {
-            const filled = cell.piece ? Boolean(links[cell.piece.id]?.url) : true;
+            const filled = cell.piece ? Boolean(links[cell.piece.id]?.url) || (cell.piece.id === "funding" && paperCheck === true) : true;
             if (!filled) return <path key={cell.index} d={cell.path} fill="#e4ddd0" />;
             return (
               <g key={cell.index} clipPath={`url(#clip-${cell.index})`}>
@@ -62,7 +68,7 @@ export function PuzzleBoard({
             );
           })}
           {cells.map((cell) => {
-            const filled = cell.piece ? Boolean(links[cell.piece.id]?.url) : true;
+            const filled = cell.piece ? Boolean(links[cell.piece.id]?.url) || (cell.piece.id === "funding" && paperCheck === true) : true;
             return (
               <path
                 key={`stroke-${cell.index}`}
@@ -90,6 +96,8 @@ export function PuzzleBoard({
                 key={cell.piece.id}
                 piece={cell.piece}
                 link={links[cell.piece.id]}
+                paperCheck={cell.piece.id === "funding" && paperCheck === true}
+                onPaperCheck={cell.piece.id === "funding" ? onPaperCheck : undefined}
                 onEdit={onEdit}
                 onClear={onClear}
                 onDropLink={onDropLink}
@@ -202,6 +210,8 @@ function PieceFace({
   link,
   notApplicable,
   onNotApplicable,
+  paperCheck,
+  onPaperCheck,
   onEdit,
   onClear,
   onDropLink,
@@ -211,6 +221,8 @@ function PieceFace({
   link: LinkRecord | undefined;
   notApplicable?: boolean;
   onNotApplicable?: (piece: PieceDef, value: boolean) => void;
+  paperCheck?: boolean;
+  onPaperCheck?: (checked: boolean) => void;
   onEdit: (piece: PieceDef) => void;
   onClear: (piece: PieceDef) => void;
   onDropLink: (piece: PieceDef, url: string) => void;
@@ -218,6 +230,7 @@ function PieceFace({
 }) {
   const [over, setOver] = useState(false);
   const filled = Boolean(link?.url);
+  const satisfied = filled || paperCheck === true;
 
   function allowDrop(event: DragEvent) {
     if (!dragMightBeLink(event.dataTransfer) && event.dataTransfer.types.length === 0) return;
@@ -246,13 +259,15 @@ function PieceFace({
     onDropLink(piece, parsed.url);
   }
 
-  const label = filled
-    ? `${piece.label}, link saved as ${link?.label}, ${link ? linkStamp(link) : ""}. Edit link.`
+  const label = satisfied
+    ? paperCheck && !filled
+      ? `${piece.label}. Paper check requested.`
+      : `${piece.label}, link saved as ${link?.label}, ${link ? linkStamp(link) : ""}. Edit link.`
     : `${piece.label}. Empty. Paste an https link.`;
 
   return (
     <div
-      className={`cell ${filled ? "is-filled" : "is-empty"} ${notApplicable ? "is-na" : ""} ${over ? "is-over" : ""}`}
+      className={`cell ${satisfied ? "is-filled" : "is-empty"} ${notApplicable ? "is-na" : ""} ${over ? "is-over" : ""}`}
       data-piece={piece.id}
       onDragEnter={allowDrop}
       onDragOver={allowDrop}
@@ -262,7 +277,7 @@ function PieceFace({
       onDrop={onDrop}
     >
       <button type="button" className="cell-hit" onClick={() => onEdit(piece)} aria-label={label} title={piece.hint}>
-        {filled && (
+        {satisfied && (
           <span className="check" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
@@ -277,10 +292,16 @@ function PieceFace({
             <span className="cell-date">{linkStamp(link)}</span>
           </>
         ) : (
-          <span className="cell-cue">{notApplicable ? "Not applicable" : "Paste link"}</span>
+          <span className="cell-cue">{paperCheck ? "Paper check requested" : notApplicable ? "Not applicable" : "Paste link"}</span>
         )}
         {piece.badge && <span className="cell-badge">{piece.badge}</span>}
       </button>
+      {onPaperCheck && (
+        <label className="cell-na cell-paper">
+          <input type="checkbox" checked={paperCheck === true} onChange={(event) => onPaperCheck(event.target.checked)} />
+          Paper check requested
+        </label>
+      )}
       {piece.optional && onNotApplicable && (
         <label className="cell-na">
           <input

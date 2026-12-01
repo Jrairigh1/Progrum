@@ -334,6 +334,8 @@ export function BoardPage({ clientId }: { clientId: string }) {
             onClear={setClearing}
             onDropLink={dropLink}
             onReject={(message) => store.notify(message)}
+            paperCheck={client.paperCheck}
+            onPaperCheck={(checked) => store.updateClient(client.id, { paperCheck: checked })}
           />
 
           <div className="extra-block">
@@ -485,7 +487,13 @@ export function BoardPage({ clientId }: { clientId: string }) {
                 <li key={piece.id}>
                   <div>
                     <strong>{piece.label}</strong>
-                    <span>{link ? `${link.label} · ${linkStamp(link)}` : "No link yet"}</span>
+                    <span>
+                      {link
+                        ? `${link.label} · ${linkStamp(link)}`
+                        : piece.id === "funding" && client.paperCheck
+                          ? "Paper check requested"
+                          : "No link yet"}
+                    </span>
                   </div>
                   <div className="button-row">
                     <button type="button" className="btn ghost" onClick={() => setEditing(piece)}>
@@ -500,6 +508,16 @@ export function BoardPage({ clientId }: { clientId: string }) {
                       <button type="button" className="btn ghost" onClick={() => setClearing(piece)}>
                         Clear
                       </button>
+                    )}
+                    {piece.id === "funding" && (
+                      <label className="checkline">
+                        <input
+                          type="checkbox"
+                          checked={client.paperCheck}
+                          onChange={(event) => store.updateClient(client.id, { paperCheck: event.target.checked })}
+                        />
+                        Paper check requested
+                      </label>
                     )}
                     {piece.optional && (
                       <label className="checkline">
