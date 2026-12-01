@@ -917,6 +917,11 @@ export const STATE_EXTRA_PIECES: Record<string, { id: string; label: string; sho
   ],
 };
 
+/** Core pieces a state does not use. Saved links stay on the client when the state changes. */
+export const STATE_SKIPPED_PIECES: Record<string, readonly string[]> = {
+  KY: ["hold-time", "docusign-hold"],
+};
+
 
 /** Blank authorization-to-release form. */
 export const AUTHORIZATION_FORM = "https://cbcsettlementfundings-my.sharepoint.com/:w:/g/personal/jrairigh_cbcsettlementfunding_com/EcfbEWrE5uFNk7rQ_vbiyuEBPB2Tx14mp6nGhSZMUMKgjw?e=dZl12V";

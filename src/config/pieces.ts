@@ -14,6 +14,7 @@ import {
   LEAD_PAINT_PIECES,
   LA_ABUSE_PIECES,
   STATE_EXTRA_PIECES,
+  STATE_SKIPPED_PIECES,
   STATES,
   ipaRequired,
   type InsurerRule,
@@ -268,6 +269,7 @@ const LA_ABUSE_SKIPPED = new Set(["benefits", "settlement"]);
 function skipCorePiece(ctx: PieceContext, pieceId: string): boolean {
   if (ctx.dealType === "spia" && SPIA_SKIPPED.has(pieceId)) return true;
   if (ctx.laAbuse === true && LA_ABUSE_SKIPPED.has(pieceId)) return true;
+  if (STATE_SKIPPED_PIECES[ctx.state]?.includes(pieceId)) return true;
   return false;
 }
 
@@ -329,7 +331,7 @@ export function corePieceCount(): number {
   return CORE_PIECES.length;
 }
 
-/** Core puzzle cells in their fixed places. SPIA leaves both residence proofs and Hold Time empty. LA abuse leaves Benefits Letter and Settlement Agreement empty. */
+/** Core puzzle cells in their fixed places. SPIA leaves both residence proofs and Hold Time empty. Kentucky leaves Hold Time empty. LA abuse leaves Benefits Letter and Settlement Agreement empty. */
 export function puzzleSlots(pieces: PieceDef[]): (PieceDef | null)[] {
   const core = new Map(pieces.filter((piece) => piece.group === "core").map((piece) => [piece.id, piece]));
   return CORE_PIECES.map((piece) => core.get(piece.id) ?? null);
