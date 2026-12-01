@@ -20,6 +20,7 @@ import { mergeLocal } from "./lib/syncPlan";
 import { getYourName } from "./lib/yourName";
 import { isKnownPieceId } from "./config/pieces";
 import { estateNotApplicable, INSURERS, STATES } from "./config/catalog";
+import { countyInState } from "./config/counties";
 import type { Client, DealType, PersistedState, Rep } from "./types";
 
 interface StoreValue {
@@ -39,6 +40,7 @@ interface StoreValue {
     repId: string;
     name: string;
     state: string;
+    county?: string;
     insurer: string;
     dealType: DealType;
     lifeContingent?: boolean;
@@ -51,7 +53,7 @@ interface StoreValue {
     timeAtAddress?: string;
   }) => { id: string } | { error: string };
   renameClient: (id: string, name: string) => string | null;
-  updateClient: (id: string, patch: Partial<Pick<Client, "state" | "insurer" | "dealType" | "lifeContingent" | "ipa" | "laAbuse" | "estate" | "poa" | "leadPaint" | "paperCheck" | "notApplicable" | "bestContactNumber" | "timeAtAddress">>) => void;
+  updateClient: (id: string, patch: Partial<Pick<Client, "state" | "county" | "insurer" | "dealType" | "lifeContingent" | "ipa" | "laAbuse" | "estate" | "poa" | "leadPaint" | "paperCheck" | "notApplicable" | "bestContactNumber" | "timeAtAddress">>) => void;
   moveClient: (id: string, repId: string) => void;
   deleteClient: (id: string) => void;
   setLink: (clientId: string, pieceId: string, url: string, customLabel: string) => string | null;
@@ -198,6 +200,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           repId: input.repId,
           name: clean,
           state: STATES[input.state] ? input.state : "",
+          county: countyInState(STATES[input.state] ? input.state : "", input.county ?? "") ? input.county ?? "" : "",
           dealType: input.dealType === "spia" ? "spia" : "structured",
           lifeContingent: input.lifeContingent === true,
           ipa: input.ipa === true,
@@ -233,9 +236,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const current = clientsRef.current.find((client) => client.id === id);
         if (!current) return;
         const laAbuse = typeof patch.laAbuse === "boolean" ? patch.laAbuse : current.laAbuse === true;
+        const nextState = patch.state === undefined ? current.state : STATES[patch.state] ? patch.state : "";
+        const stateChanged = nextState !== current.state;
+        const requestedCounty = patch.county !== undefined ? patch.county : stateChanged ? "" : current.county;
         const next: Client = {
           ...current,
-          state: patch.state === undefined ? current.state : STATES[patch.state] ? patch.state : "",
+          state: nextState,
+          county: countyInState(nextState, requestedCounty) ? requestedCounty : "",
           insurer: laAbuse ? "" : patch.insurer === undefined ? current.insurer : INSURERS[patch.insurer] ? patch.insurer : "",
           dealType: patch.dealType === "spia" || patch.dealType === "structured" ? patch.dealType : current.dealType,
           lifeContingent: typeof patch.lifeContingent === "boolean" ? patch.lifeContingent : current.lifeContingent === true,

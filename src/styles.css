@@ -297,6 +297,7 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48
   padding: 16px;
   margin-bottom: 18px;
 }
+.meta-form .span-row { grid-column: 1 / -1; }
 .option-groups {
   grid-column: 1 / -1;
   display: grid;

@@ -1,5 +1,6 @@
 import { isKnownPieceId } from "../config/pieces";
 import { estateNotApplicable, INSURERS, STATES } from "../config/catalog";
+import { countyInState } from "../config/counties";
 import type { Client, DealType, LinkRecord, PersistedState, Rep } from "../types";
 import { friendlyNameFromUrl, parseHttpsUrl } from "./links";
 
@@ -108,6 +109,7 @@ function sanitizeClient(raw: unknown): { client: Client; skippedLinks: number } 
   const now = new Date().toISOString();
   const linksResult = sanitizeLinks(raw.links);
   const state = typeof raw.state === "string" && STATES[raw.state] ? raw.state : "";
+  const countyRaw = typeof raw.county === "string" ? raw.county : "";
   const insurer = typeof raw.insurer === "string" && INSURERS[raw.insurer] ? raw.insurer : "";
   const dealType: DealType = raw.dealType === "spia" ? "spia" : "structured";
   const laAbuse = raw.laAbuse === true;
@@ -118,6 +120,7 @@ function sanitizeClient(raw: unknown): { client: Client; skippedLinks: number } 
       repId: raw.repId,
       name,
       state,
+      county: countyInState(state, countyRaw) ? countyRaw : "",
       insurer: laAbuse ? "" : insurer,
       dealType,
       lifeContingent: raw.lifeContingent === true,

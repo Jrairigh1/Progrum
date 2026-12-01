@@ -20,6 +20,8 @@ export interface Client {
   repId: string;
   name: string;
   state: string;
+  /** Optional county, parish, borough, or equivalent. Missing or empty means unset. */
+  county: string;
   insurer: string;
   dealType: DealType;
   /** Extra life-contingent documents. Missing on older records means false. */

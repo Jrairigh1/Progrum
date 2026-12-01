@@ -50,6 +50,7 @@ export function searchClients(query: string, clients: Client[], reps: Rep[]): Cl
         client.name,
         rep?.name ?? "",
         stateName(client.state),
+        client.county,
         clientInsurerLabel(client),
         client.state,
         client.laAbuse ? "LA abuse" : "",

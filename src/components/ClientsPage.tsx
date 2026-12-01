@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { clientInsurerLabel, ipaRequired, stateName } from "../config/catalog";
+import { clientInsurerLabel, ipaRequired } from "../config/catalog";
+import { placeLabel } from "../config/counties";
 import { compareNames, progressFor } from "../lib/clients";
 import { clientHref } from "../lib/routing";
 import { useStore } from "../store";
@@ -77,7 +78,7 @@ export function ClientsPage({ repId }: { repId: string }) {
                       {client.leadPaint && <span className="lead-paint-badge">Lead Paint</span>}
                     </h2>
                     <p className="quiet">
-                      {client.state ? stateName(client.state) : "No state"}
+                      {placeLabel(client.state, client.county)}
                       {" · "}
                       {clientInsurerLabel(client)}
                     </p>

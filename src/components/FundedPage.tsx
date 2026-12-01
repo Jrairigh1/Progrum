@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { clientInsurerLabel, stateName, stateOptions } from "../config/catalog";
+import { clientInsurerLabel, stateOptions } from "../config/catalog";
+import { placeLabel } from "../config/counties";
 import { progressFor } from "../lib/clients";
 import { clientHref } from "../lib/routing";
 import { useStore } from "../store";
@@ -97,7 +98,7 @@ export function FundedPage() {
                     <p className="quiet">
                       {rep?.name ?? "Unknown rep"}
                       {" · "}
-                      {client.state ? stateName(client.state) : "No state"}
+                      {placeLabel(client.state, client.county)}
                       {" · "}
                       {clientInsurerLabel(client)}
                       {" · "}

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { downloadBackup, parseBackup } from "../lib/backup";
 import { getYourName, saveYourName } from "../lib/yourName";
-import { clientInsurerLabel, stateName } from "../config/catalog";
+import { clientInsurerLabel } from "../config/catalog";
+import { placeLabel } from "../config/counties";
 import { progressFor, searchClients } from "../lib/clients";
 import { clientHref } from "../lib/routing";
 import { useStore } from "../store";
@@ -126,7 +127,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       <strong>{client.name}</strong>
                       <span>
                         {rep?.name ?? "Unknown rep"}
-                        {client.state ? ` · ${stateName(client.state)}` : ""}
+                        {client.state ? ` · ${placeLabel(client.state, client.county)}` : ""}
                         {` · ${clientInsurerLabel(client)}`}
                         {client.funded ? " · Funded" : ""}
                         {` · ${progress.filled} of ${progress.total}`}
