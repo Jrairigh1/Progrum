@@ -126,6 +126,7 @@ function sanitizeClient(raw: unknown): { client: Client; skippedLinks: number } 
       estate: raw.estate === true,
       poa: raw.poa === true,
       leadPaint: raw.leadPaint === true,
+      paperCheck: raw.paperCheck === true,
       notApplicable: estateNotApplicable(raw.notApplicable),
       funded: raw.funded === true,
       fundedAt: raw.funded === true && typeof raw.fundedAt === "string" ? raw.fundedAt : undefined,
