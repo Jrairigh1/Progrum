@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { QUICK_LINKS, WIRE_FEE } from "../config/catalog";
-import { laAbuseCalculatorHref } from "../lib/routing";
+import { fundingTimelinesHref, laAbuseCalculatorHref } from "../lib/routing";
 import {
   downloadBytes,
   formatPlainAmount,
@@ -135,6 +135,9 @@ export function QuickLinks({
         </button>
         <a className="btn quick-advance" href={laAbuseCalculatorHref()} onClick={() => setDrawerOpen(false)}>
           LA Abuse Payment Calculator
+        </a>
+        <a className="btn quick-advance" href={fundingTimelinesHref()} onClick={() => setDrawerOpen(false)}>
+          Funding Timelines
         </a>
         <ul>
           {QUICK_LINKS.map((link) => (

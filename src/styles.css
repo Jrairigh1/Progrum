@@ -758,6 +758,7 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48
   padding: 10px 12px;
 }
 .calc-results h2 { margin-top: 0; }
+.timeline-weeks { display: block; font-size: 0.85rem; }
 .calc-results table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .calc-results th, .calc-results td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .calc-results th[scope="col"] { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
@@ -766,6 +767,7 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48
 @media (max-width: 720px) {
   .calc-results { overflow-x: auto; }
   .calc-results table { min-width: 520px; }
+  .calc-results table.timeline-table { min-width: 680px; }
 }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
