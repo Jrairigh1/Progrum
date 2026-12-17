@@ -407,7 +407,7 @@ export const STATES: Record<string, StateRule> = {
     "additionalNotes": "",
     "legalCounsel": "Richard (Rick) Steadman",
     "expectedLegalFee": "$2300",
-    "holdTime": "3"
+    "holdTime": "10"
   },
   "SD": {
     "rateCap": "None but if possible stay under 24.99%",
