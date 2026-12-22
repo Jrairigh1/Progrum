@@ -43,7 +43,18 @@ export function Guidance({ client }: { client: Client }) {
               <div key={row.label}>
                 <dt>{row.label}</dt>
                 <dd>
-                  {row.value}
+                  {row.emails ? (
+                    <span className="contact-emails">
+                      {row.emails.map((email, index) => (
+                        <span key={email}>
+                          {index > 0 && ", "}
+                          <a href={`mailto:${email}`}>{email}</a>
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    row.value
+                  )}
                   {row.detail && <small>{row.detail}</small>}
                 </dd>
               </div>

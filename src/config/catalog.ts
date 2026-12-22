@@ -29,14 +29,20 @@ export function ipaRequired(stateCode: string): boolean {
   return (IPA_REQUIRED_STATES as readonly string[]).includes(stateCode);
 }
 
+export type ConferenceCall = "Yes" | "No" | "Yes, but not reliable";
+
 export interface InsurerRule {
   name: string;
   notes: string;
-  conferenceCalls: "Yes" | "No";
+  conferenceCalls: ConferenceCall;
   paymentConfirmation: string;
   creditRating: string;
   adminFee: string;
   requestProcedure: string;
+  /** Pay-verification contact. One or more emails, separated by semicolons. Empty when not recorded. */
+  contact: string;
+  /** How requested documents come back. Empty when not recorded. */
+  deliveryMethod: string;
 }
 
 export const STATES: Record<string, StateRule> = {
@@ -563,7 +569,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "TBD",
     "adminFee": "TBD",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "AL": {
     "name": "Allstate Life Insurance Company",
@@ -572,7 +580,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,000.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "Notarized",
+    "contact": "IBHopkinson@cozen.com",
+    "deliveryMethod": "mailed to the client"
   },
   "AF": {
     "name": "American Family Mutual Insurance Co.",
@@ -581,7 +591,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$750.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "AG": {
     "name": "American General",
@@ -590,7 +602,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Call 1-800-555-1234",
     "creditRating": "A-",
     "adminFee": "$1,250.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "DocuSign",
+    "contact": "ryan.phipps@mhllp.com",
+    "deliveryMethod": "Will confirm pays with us via email"
   },
   "AM": {
     "name": "Amica Life Insurance Company",
@@ -599,7 +613,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,000.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "AU": {
     "name": "Aurora National Life Insurance Co.",
@@ -608,7 +624,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$850.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "Notarized",
+    "contact": "Sstauss@cozen.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "AX": {
     "name": "AXA Equitable",
@@ -617,7 +635,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$750.00",
-    "requestProcedure": "accepts docusign"
+    "requestProcedure": "Handwritten signature",
+    "contact": "akwilliams@grsm.com",
+    "deliveryMethod": "Will confirm pays with us via email"
   },
   "AT": {
     "name": "Athene",
@@ -626,7 +646,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Email to claims@athene.com",
     "creditRating": "A",
     "adminFee": "$1,000.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Notarized",
+    "contact": "JeniferSmith@cozen.com",
+    "deliveryMethod": "mailed to the client and Athene will fax on CC"
   },
   "BK": {
     "name": "Berkshire",
@@ -635,7 +657,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Call 1-800-555-5678",
     "creditRating": "AA+",
     "adminFee": "No Fee",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "Notarized",
+    "contact": "annuities@bhstructures.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "BH": {
     "name": "Brighthouse",
@@ -644,7 +668,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Online portal",
     "creditRating": "A-",
     "adminFee": "$1,250.00",
-    "requestProcedure": "accepts docusign"
+    "requestProcedure": "Notarized",
+    "contact": "BHFRequests@brighthousefinancial.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "CL": {
     "name": "Canada Life Assurance Company",
@@ -653,7 +679,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$250.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "requires notary",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "CG": {
     "name": "Connecticut General Life Co.",
@@ -662,7 +690,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$750.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "CN": {
     "name": "Continental Life Insurance Company",
@@ -671,7 +701,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,200.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "FM": {
     "name": "Farmers",
@@ -680,25 +712,31 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Call 1-800-555-9012",
     "creditRating": "A",
     "adminFee": "$750.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "DocuSign",
+    "contact": "kade.rhodes@mhllp.com",
+    "deliveryMethod": "Will confirm pays with us via email"
   },
   "FG": {
     "name": "Fidelity and Guaranty Life Insurance Co.",
     "notes": "Standard processing.",
-    "conferenceCalls": "No",
+    "conferenceCalls": "Yes, but not reliable",
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$900.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "Notarized",
+    "contact": "RBrown@RKWlawgroup.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "FA": {
     "name": "Fiduciary Association Benefits Co. (GABC)",
     "notes": "Standard processing.",
-    "conferenceCalls": "No",
+    "conferenceCalls": "Yes",
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,500.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Notarized",
+    "contact": "GABCpaclifetransfers@cozen.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "GW": {
     "name": "Genworth",
@@ -707,7 +745,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Fax to 1-888-555-3456",
     "creditRating": "BBB+",
     "adminFee": "$750.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "DocuSign",
+    "contact": "Genworth.SPIAResolutionInbox@genworth.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "HT": {
     "name": "Hartford/Talcott",
@@ -716,7 +756,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Mail to Hartford office",
     "creditRating": "A",
     "adminFee": "$1,500.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "Notarized",
+    "contact": "SSCompliance@cognisurance.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "IL": {
     "name": "Independent Life Insurance Company",
@@ -725,7 +767,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,200.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "IN": {
     "name": "Insurance Company of North America",
@@ -734,7 +778,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,000.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "JH": {
     "name": "John Hancock",
@@ -743,7 +789,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Online portal",
     "creditRating": "AA",
     "adminFee": "$1,000.00 for first deal, $1,350.00 for all subsequent deals",
-    "requestProcedure": "accepts docusign"
+    "requestProcedure": "DocuSign",
+    "contact": "Sstauss@cozen.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "LB": {
     "name": "Liberty",
@@ -752,7 +800,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Email confirmation",
     "creditRating": "A-",
     "adminFee": "$850.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "Notarized",
+    "contact": "sandra.jones@dentons.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "LN": {
     "name": "Lincoln National",
@@ -761,7 +811,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$850.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "Notarized",
+    "contact": "sandra.jones@dentons.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "MM": {
     "name": "Mass Mutual",
@@ -770,7 +822,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Call 1-800-555-7890",
     "creditRating": "AA+",
     "adminFee": "$750.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Handwritten signature",
+    "contact": "rwiner@massmutual.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "ML": {
     "name": "MetLife",
@@ -779,7 +833,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Online portal or email",
     "creditRating": "AA-",
     "adminFee": "$1,250.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "DocuSign",
+    "contact": "arsdocuments@metlife.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "NY": {
     "name": "NY Life",
@@ -788,7 +844,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Online portal",
     "creditRating": "AA+",
     "adminFee": "$1,000.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Notarized",
+    "contact": "JeniferSmith@cozen.com",
+    "deliveryMethod": "mailed or emailed to the client"
   },
   "PL": {
     "name": "Pacific Life",
@@ -797,7 +855,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Fax to 1-888-555-5678",
     "creditRating": "A+",
     "adminFee": "$950.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Notarized",
+    "contact": "Jgoebeler@cozen.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "PR": {
     "name": "Prudential",
@@ -806,7 +866,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Fax to 1-888-555-9012",
     "creditRating": "AA-",
     "adminFee": "$750.00 or $865.00",
-    "requestProcedure": "accepts docusign"
+    "requestProcedure": "DocuSign",
+    "contact": "DRBE@stevenslee.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "SN": {
     "name": "Sentry Life Insurance Company",
@@ -815,7 +877,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$750.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "TBD",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "SF": {
     "name": "State Farm",
@@ -824,7 +888,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Call 1-800-555-3456",
     "creditRating": "AA",
     "adminFee": "$750.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "requires notary",
+    "contact": "",
+    "deliveryMethod": ""
   },
   "SY": {
     "name": "Symetra",
@@ -833,7 +899,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Email to support@symetra.com",
     "creditRating": "A",
     "adminFee": "Guaranteed - $1,500.00, Life Contingent - $3,210.00",
-    "requestProcedure": "requires notary"
+    "requestProcedure": "Notarized",
+    "contact": "tia.hilliard@symetra.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "USNY": {
     "name": "The United States Life Insurance Co. of NY",
@@ -842,7 +910,9 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Contact customer service",
     "creditRating": "A",
     "adminFee": "$1,250.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "DocuSign",
+    "contact": "ryan.phipps@mhllp.com",
+    "deliveryMethod": "Will confirm pays with us via email"
   },
   "TA": {
     "name": "Transamerica",
@@ -851,25 +921,174 @@ export const INSURERS: Record<string, InsurerRule> = {
     "paymentConfirmation": "Mail to PO Box 1234",
     "creditRating": "A",
     "adminFee": "$1,100.00",
-    "requestProcedure": "original signature"
+    "requestProcedure": "Notarized",
+    "contact": "Robin.McVeigh@Transamerica.com",
+    "deliveryMethod": "mailed to the client"
   },
   "UO": {
     "name": "United of Omaha",
     "notes": "Processing time varies. United of Omaha will verify pays (we have their legal and customer service department contacts), but signatures on the request forms must be ink-signed.",
-    "conferenceCalls": "No",
+    "conferenceCalls": "Yes",
     "paymentConfirmation": "Mail to Omaha office",
     "creditRating": "A+",
     "adminFee": "$750.00",
-    "requestProcedure": "TBD"
+    "requestProcedure": "Handwritten signature",
+    "contact": "carla.engel@mutualofomaha.com",
+    "deliveryMethod": "will fax or email docs directly to us."
   },
   "US": {
     "name": "USAA",
     "notes": "Military verification may be needed. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).",
-    "conferenceCalls": "No",
+    "conferenceCalls": "Yes",
     "paymentConfirmation": "Online portal",
     "creditRating": "AA+",
     "adminFee": "TBD",
-    "requestProcedure": "TBD"
+    "requestProcedure": "DocuSign",
+    "contact": "kade.rhodes@mhllp.com",
+    "deliveryMethod": "Will confirm pays with us via email"
+  },
+  "CI": {
+    "name": "CIGNA or LINA",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "sandra.jones@dentons.com",
+    "deliveryMethod": "mailed to the client"
+  },
+  "CA": {
+    "name": "C.N.A. or Continental Assurance",
+    "notes": "Standard processing.",
+    "conferenceCalls": "Yes",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "Sstauss@cozen.com",
+    "deliveryMethod": "will fax or email docs directly to us."
+  },
+  "ER": {
+    "name": "Erie",
+    "notes": "Standard processing.",
+    "conferenceCalls": "Yes",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "teb@goldbergkatzman.com",
+    "deliveryMethod": "will fax or email docs directly to us."
+  },
+  "VY": {
+    "name": "ING/VOYA",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "linda.codrington@voya.com; ruth.robin@voya.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "LI": {
+    "name": "Life Insurance Co of North America",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "sandra.jones@dentons.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "NW": {
+    "name": "Nationwide",
+    "notes": "Standard processing.",
+    "conferenceCalls": "Yes",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "MCQUAD1@nationwide.com",
+    "deliveryMethod": "will fax or email docs directly to us."
+  },
+  "TL": {
+    "name": "Transamerica Life Insurance Company",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "nicole.hillers@transamerica.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "WC": {
+    "name": "Wilcac Life Insurance Company f/k/a Continental Assurance Company",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "sandra.jones@dentons.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "EV": {
+    "name": "Everlake Life Insurance Company",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "IBHopkinson@cozen.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "PT": {
+    "name": "Protective Life Insurance Company",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Handwritten signature",
+    "contact": "CIAnnuities@protective.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "CP": {
+    "name": "Colonial Penn",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "Shelly.Hitch@CNOinc.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "IG": {
+    "name": "Integrity Life Insurance Company",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "angie.carter@westernsouthernlife.com",
+    "deliveryMethod": "mailed or emailed to the client"
+  },
+  "MO": {
+    "name": "Monarch Life Insurance Company (In Liquidation)",
+    "notes": "Standard processing.",
+    "conferenceCalls": "No",
+    "paymentConfirmation": "Contact customer service",
+    "creditRating": "TBD",
+    "adminFee": "TBD",
+    "requestProcedure": "Notarized",
+    "contact": "l.stjean@monarchlife.com",
+    "deliveryMethod": "mailed or emailed to the client"
   }
 };
 

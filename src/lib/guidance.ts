@@ -16,6 +16,7 @@ export interface GuidanceRow {
   label: string;
   value: string;
   detail?: string;
+  emails?: string[];
 }
 
 export interface GuidanceAlert {
@@ -114,15 +115,25 @@ export function guidanceFor(profile: { state: string; insurer: string; dealType:
   const insurerRows: GuidanceRow[] = [];
   if (insurer) {
     insurerRows.push({ label: "Processing", value: insurer.notes });
+    const emails = contactEmails(insurer.contact);
     insurerRows.push({
-      label: "Conference calls",
-      value: insurer.conferenceCalls === "Yes" ? "Yes" : "No",
+      label: "Contact",
+      value: emails.length ? emails.join(", ") : "Not recorded",
+      emails: emails.length ? emails : undefined,
+    });
+    insurerRows.push({
+      label: "Conference call",
+      value: insurer.conferenceCalls,
       detail: "Whether this insurer uses a conference call to confirm payment details.",
+    });
+    insurerRows.push({ label: "Request procedure", value: procedureText(insurer.requestProcedure) });
+    insurerRows.push({
+      label: "Delivery method",
+      value: insurer.deliveryMethod || "Not recorded",
     });
     insurerRows.push({ label: "How to confirm payments", value: insurer.paymentConfirmation });
     insurerRows.push({ label: "Credit rating", value: insurer.creditRating });
     insurerRows.push({ label: "Admin fee", value: spia ? "None on a SPIA" : insurer.adminFee });
-    insurerRows.push({ label: "Request procedure", value: procedureText(insurer.requestProcedure) });
     if (profile.insurer === "ML") {
       const allowed = profile.state && METLIFE_SPLIT_STATES.includes(profile.state);
       insurerRows.push({
@@ -157,14 +168,24 @@ function affText(value: string): string {
   return "Not required";
 }
 
+function contactEmails(contact: string): string[] {
+  return contact
+    .split(";")
+    .map((part) => part.trim())
+    .filter((part) => part.includes("@"));
+}
+
 function procedureText(value: string): string {
   switch (value) {
     case "requires notary":
-      return "Request forms need a notary.";
+    case "Notarized":
+      return "Notarized";
     case "original signature":
-      return "Request forms need an original (ink) signature.";
+    case "Handwritten signature":
+      return "Handwritten signature";
     case "accepts docusign":
-      return "This insurer accepts DocuSign on request forms.";
+    case "DocuSign":
+      return "DocuSign";
     case "TBD":
       return "Request procedure is not recorded yet.";
     default:
