@@ -1,5 +1,6 @@
 import Docxtemplater from "docxtemplater";
 import PizZip from "pizzip";
+import { WIRE_FEE } from "../config/catalog";
 
 const ADVANCE_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
@@ -93,8 +94,8 @@ export function previewAdvance(input: {
   if (!clientName) return { ok: false, error: "Enter a client name." };
   const amount = parseMoney(input.amountRaw);
   if (amount === null) return { ok: false, error: "Enter the amount to the client, like 2000 or $2,000.00." };
-  const fee = parseMoney(input.feeRaw);
-  if (fee === null) return { ok: false, error: input.wire ? "Enter the wire fee." : "Enter the fee. Use 0.00 when there is none." };
+  const fee = input.wire ? WIRE_FEE : parseMoney(input.feeRaw);
+  if (fee === null) return { ok: false, error: "Enter the fee. Use 0.00 when there is none." };
   const fileDate = fileDateFromLetter(input.date);
   if (!fileDate) return { ok: false, error: "Enter the date as M/D/YYYY." };
   const advance = Math.round((amount + fee) * 100) / 100;

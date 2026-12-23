@@ -1166,11 +1166,8 @@ export const QUICK_LINKS = [
   { label: "Application", url: CBC_APPLICATION_FORM, download: "CBC Application.docx" },
 ] as const;
 
-/**
- * Wire origination fee in dollars. Null means the advance form leaves the
- * fee blank so it can be typed. A number prefills the fee and stays editable.
- */
-export const WIRE_FEE: number | null = null;
+/** Wire origination fee in dollars. A wire advance always uses this amount. */
+export const WIRE_FEE = 12;
 
 /**
  * Extra documents for an LA abuse file. These are link-only pieces, like
