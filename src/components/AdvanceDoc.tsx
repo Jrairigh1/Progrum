@@ -13,7 +13,7 @@ import { Modal } from "./dialogs";
 
 function startingFee(wire: boolean): string {
   if (!wire) return "0.00";
-  return WIRE_FEE === null ? "" : formatPlainAmount(WIRE_FEE);
+  return formatPlainAmount(WIRE_FEE);
 }
 
 const QUICK_LINKS_KEY = "progrum-quick-links-collapsed";
@@ -252,9 +252,11 @@ export function AdvanceDialog({
           inputMode="decimal"
           value={fee}
           onChange={(event) => setFee(event.target.value)}
-          placeholder={wire && WIRE_FEE === null ? "Type the wire fee" : "0.00"}
+          placeholder="0.00"
+          readOnly={wire}
           required
         />
+        {wire && <p className="hint">The wire fee is $12.00 and is added to the advance amount.</p>}
         <label htmlFor={`${nameId}-date`}>Date</label>
         <input id={`${nameId}-date`} value={date} onChange={(event) => setDate(event.target.value)} placeholder="M/D/YYYY" required />
         {preview.ok ? (
