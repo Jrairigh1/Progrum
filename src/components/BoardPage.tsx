@@ -558,7 +558,7 @@ export function BoardPage({ clientId }: { clientId: string }) {
         </div>
       </div>
 
-      <AdvanceDialog open={advance} clientName={client.name} onClose={() => setAdvance(false)} />
+      <AdvanceDialog open={advance} clientName={client.name} clientState={client.state} onClose={() => setAdvance(false)} />
       <LifeAffidavitDialog open={lifeDoc} clientName={client.name} onClose={() => setLifeDoc(false)} />
       <ContinuedContactDialog open={notifierDoc} clientName={client.name} onClose={() => setNotifierDoc(false)} />
       {editing && (

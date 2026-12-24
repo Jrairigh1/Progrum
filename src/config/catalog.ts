@@ -29,6 +29,13 @@ export function ipaRequired(stateCode: string): boolean {
   return (IPA_REQUIRED_STATES as readonly string[]).includes(stateCode);
 }
 
+/** CBC cannot advance customers in these states. */
+export const NO_ADVANCE_STATES = ["MD", "MN"] as const;
+
+export function noAdvanceState(stateCode: string): boolean {
+  return (NO_ADVANCE_STATES as readonly string[]).includes(stateCode);
+}
+
 export type ConferenceCall = "Yes" | "No" | "Yes, but not reliable";
 
 export interface InsurerRule {
