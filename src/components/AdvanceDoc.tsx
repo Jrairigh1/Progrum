@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { QUICK_LINKS, WIRE_FEE } from "../config/catalog";
+import { noAdvanceState, QUICK_LINKS, stateName, WIRE_FEE } from "../config/catalog";
 import { fundingTimelinesHref, laAbuseCalculatorHref } from "../lib/routing";
 import {
   downloadBytes,
@@ -163,10 +163,12 @@ export function QuickLinks({
 export function AdvanceDialog({
   open,
   clientName,
+  clientState,
   onClose,
 }: {
   open: boolean;
   clientName?: string;
+  clientState?: string;
   onClose: () => void;
 }) {
   const [name, setName] = useState(clientName ?? "");
@@ -218,6 +220,14 @@ export function AdvanceDialog({
       <p className="hint">
         The letter is created in this browser and downloaded to this computer. It is not saved on the shared boards.
       </p>
+      {clientState && noAdvanceState(clientState) ? (
+        <div className="alert warn no-advance" role="alert">
+          <strong>No advances allowed</strong>
+          <p>CBC cannot advance customers in {stateName(clientState)}.</p>
+        </div>
+      ) : !clientName ? (
+        <p className="hint no-advance-reminder">No advances allowed for Maryland or Minnesota customers.</p>
+      ) : null}
       <form
         onSubmit={(event) => {
           event.preventDefault();

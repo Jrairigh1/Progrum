@@ -14,7 +14,7 @@ export function Guidance({ client }: { client: Client }) {
         </p>
       )}
       {model.alerts.map((alert) => (
-        <div key={alert.title} className={`alert ${alert.tone}`}>
+        <div key={alert.title} className={`alert ${alert.tone}${alert.title === "No advances allowed" ? " no-advance" : ""}`}>
           <strong>{alert.title}</strong>
           <p>{alert.body}</p>
         </div>

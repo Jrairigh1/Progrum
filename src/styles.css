@@ -645,6 +645,9 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48
 .alert { border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
 .alert p { margin: 4px 0 0; }
 .alert.warn { background: var(--warn-bg); }
+.alert.no-advance { border: 2px solid var(--danger); background: #fdecec; }
+.alert.no-advance strong { color: var(--danger); }
+.no-advance-reminder { color: var(--danger); font-weight: 600; }
 .alert.info { background: var(--info-bg); }
 .alert strong { color: var(--navy); }
 

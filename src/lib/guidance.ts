@@ -6,6 +6,7 @@ import {
   STATES,
   insurerName,
   ipaRequired,
+  noAdvanceState,
   stateName,
   underwriterFor,
 } from "../config/catalog";
@@ -45,6 +46,14 @@ export function guidanceFor(profile: { state: string; insurer: string; dealType:
   const insurer = INSURERS[profile.insurer];
   const spia = profile.dealType === "spia";
   const alerts: GuidanceAlert[] = [];
+
+  if (noAdvanceState(profile.state)) {
+    alerts.push({
+      tone: "warn",
+      title: "No advances allowed",
+      body: `CBC cannot advance customers in ${stateName(profile.state)}.`,
+    });
+  }
 
   if (spia) {
     alerts.push({
@@ -88,6 +97,13 @@ export function guidanceFor(profile: { state: string; insurer: string; dealType:
 
   const stateRows: GuidanceRow[] = [];
   if (state) {
+    if (noAdvanceState(profile.state)) {
+      stateRows.push({
+        label: "Advances",
+        value: "No advances allowed",
+        detail: `CBC cannot advance customers in ${stateName(profile.state)}.`,
+      });
+    }
     stateRows.push({ label: "Rate cap", value: spia ? "None on a SPIA, but the deal must not be egregious" : state.rateCap });
     stateRows.push({
       label: "Hold time",
